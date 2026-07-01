@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><link rel="stylesheet" href="style.css"></head>
+<body>
+    <div class="container">
+        <h2 class="app-title">SecureAuth</h2>
+        <h3>Verify OTP</h3>
+        <input type="number" id="otp" placeholder="Enter OTP">
+        <button onclick="verify()">Verify</button>
+    </div>
+    <script>
+        async function verify() {
+            const email = localStorage.getItem('userEmail');
+            const otp = document.getElementById('otp').value;
+            const res = await fetch('http://localhost:4000/verify-otp', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({email, otp})});
+            const data = await res.json();
+            data.success ? window.location.href = "dashboard.html" : alert("Wrong OTP");
+        }
+    </script>
+</body>
+</html>
